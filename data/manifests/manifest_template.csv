@@ -1,0 +1,2 @@
+id,project,path,uri,filename,extension,format,size_bytes,modified_time,thumbnail_uri
+PROJECT-000001,PROJECT_NAME,/absolute/path/to/image/file.png,http://127.0.0.1:9000/absolute/path/to/image/file.png,file.png,.png,png,0,1970-01-01T00:00:00+00:00,http://127.0.0.1:9001/PROJECT_NAME/PROJECT-000001.png

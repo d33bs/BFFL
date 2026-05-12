@@ -1,0 +1,13 @@
+{
+  "project_name": "RxRx19a",
+  "description": "",
+  "owner": "",
+  "tags": [],
+  "metadata_fields": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

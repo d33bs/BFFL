@@ -1,0 +1,31 @@
+project:
+  name: PROJECT_NAME
+
+paths:
+  image_roots:
+    - /absolute/path/to/project/images
+  manifests_dir: data/manifests
+  thumbnails_dir: data/thumbnails
+  projects_dir: data/projects
+
+server:
+  api_host: 127.0.0.1
+  api_port: 9081
+  file_port: 9000
+  thumbnail_port: 9001
+  api_prefix: /file-explorer-service
+
+indexing:
+  include_patterns:
+    - "*.png"
+    - "*.jpg"
+    - "*.jpeg"
+    - "*.tif"
+    - "*.tiff"
+    - "*.ome.tif"
+    - "*.ome.tiff"
+    - "*.zarr"
+    - "*.ome.zarr"
+  exclude_patterns:
+    - ".git"
+    - "__pycache__"

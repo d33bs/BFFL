@@ -1,0 +1,31 @@
+project:
+  name: demo-project
+
+paths:
+  image_roots:
+    - data/images
+  manifests_dir: data/manifests
+  thumbnails_dir: data/thumbnails
+  projects_dir: data/projects
+
+server:
+  api_host: 127.0.0.1
+  api_port: 9081
+  file_port: 9000
+  thumbnail_port: 9001
+  api_prefix: /file-explorer-service
+
+indexing:
+  include_patterns:
+    - "*.tif"
+    - "*.tiff"
+    - "*.ome.tif"
+    - "*.ome.tiff"
+    - "*.png"
+    - "*.jpg"
+    - "*.jpeg"
+    - "*.zarr"
+    - "*.ome.zarr"
+  exclude_patterns:
+    - ".git"
+    - "__pycache__"

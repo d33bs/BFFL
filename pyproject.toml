@@ -1,0 +1,90 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+
+[project]
+name = "biofile-local-browser"
+version = "0.1.0"
+description = "BFFL: a local-first, metadata-driven BioFile Finder backend (best friends for local browsing)."
+readme = "README.md"
+authors = [{ name = "Dave Bunten" }]
+requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "fastapi>=0.116.1",
+  "pandas>=2.2.3",
+  "pillow>=11.2.1",
+  "pyarrow>=20.0.0",
+  "pydantic>=2.11.4",
+  "pyyaml>=6.0.2",
+  "typer>=0.15.4",
+  "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+bflb = "biofile_local_browser.cli:main"
+
+[dependency-groups]
+dev = [
+  "poethepoet>=0.34",
+  "pytest>=8.3.5",
+  "ruff>=0.11.11",
+  "httpx>=0.28.1",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+fix = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.poe.tasks]
+sync = "uv sync"
+install = "uv sync --all-groups"
+lock = "uv lock"
+
+test = "uv run pytest"
+lint = "uv run ruff check ."
+format = "uv run ruff format ."
+check = ["lint", "test"]
+
+init-project = "uv run bflb init-project --config config/local.yaml"
+index = "uv run bflb index --config config/local.yaml"
+thumbs = "uv run bflb thumbs --config config/local.yaml"
+
+serve-api = "uv run uvicorn biofile_local_browser.api:app --host 127.0.0.1 --port 9081"
+serve-files = "uv run python -m http.server 9000 --directory data/images"
+serve-thumbs = "uv run python -m http.server 9001 --directory data/thumbnails"
+
+clone-bff = "bash scripts/clone_biofile_finder.sh"
+install-bff = "bash scripts/install_biofile_finder.sh"
+run-bff-desktop = "bash scripts/run_biofile_finder_desktop.sh"
+run-bff-web = "bash scripts/run_biofile_finder_web.sh"
+run-all = "bash scripts/run_all.sh"
+run-all-fast.shell = """
+BFLB_MAX_INDEX_FILES=20 BFLB_FAST_CAP_STOP=1 BFLB_REINDEX=1 bash scripts/run_all.sh
+"""
+reload-data = "bash scripts/bootstrap_manifests.sh"
+reload-data-fast = "BFLB_MAX_INDEX_FILES=500 BFLB_FAST_CAP_STOP=1 bash scripts/bootstrap_manifests.sh"
+reindex-worker-start = "bash scripts/reindex_worker.sh start"
+reindex-worker-stop = "bash scripts/reindex_worker.sh stop"
+reindex-worker-status = "bash scripts/reindex_worker.sh status"
+
+prepare-data = ["init-project", "index", "thumbs"]
+run-local = "bash scripts/run_local_service.sh"

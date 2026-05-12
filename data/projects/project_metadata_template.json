@@ -1,0 +1,23 @@
+{
+  "project_name": "PROJECT_NAME",
+  "description": "",
+  "owner": "",
+  "tags": [],
+  "metadata_fields": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "cell_type",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "plate",
+      "type": "string",
+      "required": false
+    }
+  ]
+}
