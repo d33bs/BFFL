@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = ["setuptools>=64", "setuptools-scm>=8"]
+requires = ["setuptools>=83.0.0", "setuptools-scm>=10.2.1"]
 
 [project]
 name = "biofile-local-browser"
@@ -16,14 +16,14 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-  "fastapi>=0.116.1",
-  "pandas>=2.2.3",
-  "pillow>=11.2.1",
-  "pyarrow>=20.0.0",
+  "fastapi>=0.140.13",
+  "pandas>=3.0.5",
+  "pillow>=12.3.0",
+  "pyarrow>=25.0.0",
   "pydantic>=2.11.4",
-  "pyyaml>=6.0.2",
-  "typer>=0.15.4",
-  "uvicorn>=0.35.0",
+  "pyyaml>=6.0.3",
+  "typer>=0.27.0",
+  "uvicorn>=0.51.0",
 ]
 
 [project.scripts]
@@ -31,9 +31,9 @@ bflb = "biofile_local_browser.cli:main"
 
 [dependency-groups]
 dev = [
-  "poethepoet>=0.34",
-  "pytest>=8.3.5",
-  "ruff>=0.11.11",
+  "poethepoet>=0.48.0",
+  "pytest>=9.1.1",
+  "ruff>=0.16.0",
   "httpx>=0.28.1",
 ]
 
